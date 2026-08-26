@@ -32,7 +32,7 @@ def build_tub():
 
 def build_opening_skin():
     hood = util.box("BD_Bonnet", (1585, 1660, 50), (1360, 0, 957), C_SHELL, "paint_white",
-                    rot=(0, math.radians(-5.4), 0))
+                    rot=(0, math.radians(5.4), 0))
     util.bevel_mod(hood, 14, 3, 30)
     util.apply_mods(hood)
     util.box("BD_CowlVent", (95, 1310, 18), (548, 0, 1024), C_TRIM, "black_trim")
@@ -52,6 +52,9 @@ def build_glazing():
                  rot=(0, math.radians(-29.3), 0))
     util.box("BD_RearGlass", (24, 1480, 880), (-1780, 0, 1405), C_GLASS, "glass",
              rot=(0, math.radians(55), 0))
+    for s, sd in ((1, "L"), (-1, "R")):
+        util.box(f"BD_DPillar_{sd}", (30, 64, 900), (-1780, s * 745, 1405), C_SHELL, "paint_white",
+                 rot=(0, math.radians(55), 0))
     for s, sd in ((1, "L"), (-1, "R")):
         util.box(f"BD_SideGlass_{sd}", (1690, 16, 430), (-490, s * 884, 1355), C_GLASS, "glass")
         for px, tag in ((320, "A"), (-95, "B"), (-1195, "C")):
