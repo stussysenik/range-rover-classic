@@ -50,10 +50,10 @@ def build_glazing():
     for s, sd in ((1, "L"), (-1, "R")):
         util.box(f"BD_APillar_{sd}", (30, 64, 700), (340, s * 738, 1365), C_SHELL, "paint_white",
                  rot=(0, math.radians(-29.3), 0))
-    util.box("BD_RearGlass", (24, 1480, 880), (-1780, 0, 1405), C_GLASS, "glass",
+    util.box("BD_RearGlass", (24, 1680, 880), (-1780, 0, 1405), C_GLASS, "glass",
              rot=(0, math.radians(55), 0))
     for s, sd in ((1, "L"), (-1, "R")):
-        util.box(f"BD_DPillar_{sd}", (30, 64, 900), (-1780, s * 745, 1405), C_SHELL, "paint_white",
+        util.box(f"BD_DPillar_{sd}", (30, 70, 900), (-1780, s * 842, 1405), C_SHELL, "paint_white",
                  rot=(0, math.radians(55), 0))
     for s, sd in ((1, "L"), (-1, "R")):
         util.box(f"BD_SideGlass_{sd}", (1690, 16, 430), (-490, s * 884, 1355), C_GLASS, "glass")
