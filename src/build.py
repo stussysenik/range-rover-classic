@@ -9,7 +9,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from rrc import materials, util
 from rrc import dims_lse as D
-from rrc.assemblies import chassis, axles, suspension, wheels, drivetrain, body
+from rrc.assemblies import chassis, axles, suspension, wheels, drivetrain, body, interior, bay, interior, bay
 
 ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 OUT = ARGS[0] if ARGS else "renders"
@@ -23,7 +23,8 @@ VIEWS = [
     ("engine_bay_reveal", dict(loc=(2900, -1900, 2700), look=(1700, 0, 750), lens=38),
      ["BD_Shell", "BD_Glass", "BD_Trim"]),
     ("chassis_bare_side", dict(loc=(0, -8000, 700), look=(0, 0, 700), ortho=5.4),
-     ["BD_Shell", "BD_Glass", "BD_Trim", "DT_Drivetrain", "WH_Wheels"]),
+     ["BD_Shell", "BD_Glass", "BD_Trim", "DT_Drivetrain", "WH_Wheels",
+      "IN_Interior", "EB_Bay", "UB_Under", "SP_Spare"]),
     ("underbody_ortho", dict(loc=(0, 0, -8000), look=(0, 0, 0), ortho=5.4), []),
     ("fl_corner_closeup", dict(loc=(2500, -2400, 1300), look=(1400, -745, 430), lens=45), []),
 ]
@@ -142,6 +143,12 @@ def main():
     wheels.build_wheels()
     drivetrain.build_drivetrain()
     body.build_body()
+    interior.build_interior()
+    bay.build_engine_bay()
+    bay.build_underbody()
+    interior.build_interior()
+    bay.build_engine_bay()
+    bay.build_underbody()
     qc_audit()
     render_views()
     os.makedirs("models", exist_ok=True)

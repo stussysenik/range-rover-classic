@@ -115,6 +115,17 @@ def build_side_details():
     util.cyl("BD_Antenna", 5, 430, C_TRIM, "black_trim", loc=(2050, -800, 1245), n=10)
 
 
+def build_shutlines():
+    for s, sd in ((1, "L"), (-1, "R")):
+        for i, dx in enumerate((-60, -1160)):
+            util.box(f"BD_DoorShut_{i}_{sd}", (16, 10, 600), (dx, s * 884, 780), C_TRIM, "black_trim")
+        util.box(f"BD_BonnetShutSide_{sd}", (1560, 12, 10), (1360, s * 822, 949), C_TRIM,
+                 "black_trim", rot=(0, math.radians(5.4), 0))
+    util.box("BD_TailgateShutTop", (14, 1660, 18), (-2158, 0, 1132), C_TRIM, "black_trim")
+    for s in (1, -1):
+        util.box(f"BD_TailgateShutSide_{s}", (16, 14, 430), (-2158, s * 862, 905), C_TRIM, "black_trim")
+
+
 def build_body():
     build_tub()
     build_opening_skin()
@@ -122,3 +133,4 @@ def build_body():
     build_front_details()
     build_rear_details()
     build_side_details()
+    build_shutlines()

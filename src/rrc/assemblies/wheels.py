@@ -48,8 +48,21 @@ def build_wheel(tag, x, s):
              rot=(PI2 * s, 0, 0), n=10)
 
 
+def build_spare():
+    S = "SP_Spare"
+    util.tube("SP_Tire", D.TIRE_DIA / 2, 205, 200, S, "rubber",
+              loc=(-1900, -430, 765), n=48)
+    util.cyl("SP_RimDisc", 196, 40, S, "steel_dark", loc=(-1900, -430, 800), n=36)
+    util.cyl("SP_HubFace", 90, 46, S, "alu", loc=(-1900, -430, 806), n=24)
+    for k in range(5):
+        ang = 1.2566 * k + 0.628
+        util.cyl(f"SP_Nut_{k}", 11, 26, S, "steel_bright",
+                 loc=(-1900 + 70 * math.cos(ang), -430 + 70 * math.sin(ang), 832), n=6)
+
+
 def build_wheels():
     build_wheel("FR", D.FX, -1)
     build_wheel("FL", D.FX, 1)
     build_wheel("RR", D.RX, -1)
     build_wheel("RL", D.RX, 1)
+    build_spare()
