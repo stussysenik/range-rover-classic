@@ -1,45 +1,28 @@
 # Range Rover Classic LSE — Parametric Build
 
-Procedurally generated 1:1 (true mm scale) Range Rover Classic LSE, 1995-96 spec,
-built entirely from Python generators driven headless through Blender 4.2's bpy API.
+A true-millimetre 1995 LSE exists as 461 named Blender parts generated from Python.
 
-## Build sheet
-- Body: 4-door LSE, 108in wheelbase (2745 mm), Chawton White over black trim
-- Engine: Rover 4.2L V8, Lucas 14CUX EFI plenum
-- Gearbox: R380 5-speed manual (period LSE was auto-only; this is our spec) + LT230 transfer box
-- Axles: Rover front (diff offset), Salisbury rear
-- Suspension: coil springs all round, radius arms + Panhard front, trailing arms + A-bracket rear
-- Brakes: discs all round, calipers straddling rotors visible through wheel spokes
-- Wheels: 16in five-spoke alloys, 235/70HR16, 5x165.1 PCD
+**Reviewed 2026-11-27** · 2026-08-26 → 2026-11-16 · 6 commits
+
+- **What it is** — A headless Blender 4.2 build of a 4-door Range Rover Classic LSE with Rover 4.2 V8, R380 and LT230.
+- **Focus** — Getting period-correct chassis, drivetrain and body geometry out of numbers instead of hand-modelling.
+- **Learning outcome** — Drive a procedural CAD pipeline from one dimension table and verify it with a numeric QC audit.
+- **Innovation** — Every mesh comes from a reusable kernel and each build prints bounding-box checks against target millimetres before it renders.
+- **Build** — 82 days, 6 commits
+
+## Screenshots / evidence
+
+![Hero three-quarter front render](renders/hero_34_front.png)
+Capstone render from the headless build: Chawton White body over black trim.
 
 ## Run
+
 ```bash
 /Applications/Blender.app/Contents/MacOS/Blender -b -P src/build.py          # build + QC + 9 renders
 /Applications/Blender.app/Contents/MacOS/Blender -b -P src/probe.py          # extreme-part probe
 ```
-Output: `models/LSE_v1.blend`, `renders/*.png`, QC audit on stdout.
 
-## Structure
-```
-src/rrc/dims_lse.py          master dimension table (mm)
-src/rrc/util.py              mesh kernel: box/cyl/tube/tube_arc/sphere/torus/rod/coil/boolean
-src/rrc/materials.py         material library (workbench + principled)
-src/rrc/assemblies/          chassis, axles, suspension, wheels, drivetrain, body,
-                             interior, bay (engine bay + underbody)
-src/build.py                 orchestrator: build -> QC audit -> 9 inspection renders -> save .blend
-src/probe.py                 bbox extremes probe on saved model
-```
+## Details
 
-## QC (latest)
-- Wheelbase 2745.0 (target 2745) — exact
-- Width 1934 incl mirrors (target ~1930)
-- Height 1689 (target ~1720 incl trim)
-- Length 4788 (target ~4720)
-- Parts: 461 individually named components across 11 assemblies
-
-## Roadmap
-- [ ] EEVEE/Cycles beauty passes with transmissive glass
-- [ ] Door/bonnet/tailgate as separate openable panels (hinged)
-- [ ] Full fastener pass (hex heads on visible bolts)
-- [ ] STEP export bridge for CNC-destined mechanical parts
-- [ ] LSE two-tone + wood dash + leather interior detail
+- QC reports wheelbase 2745.0 mm against a 2745 target, width 1934 with mirrors and length 4788.
+- `src/rrc/dims_lse.py` is the master millimetre table; assemblies cover chassis, axles, suspension, wheels, drivetrain, body, interior and bay.
